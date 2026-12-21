@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Tall green glazed vase">
+  <g fill="none" stroke="#173a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M165 78c4 45-8 65-34 102-28 40-27 96 8 130 19 18 103 18 122 0 35-34 36-90 8-130-26-37-38-57-34-102Z" fill="#2a6451"/>
+    <path d="M132 236c35 19 97 19 132 0" stroke="#6d9985" stroke-width="5"/>
+    <path d="M142 268c36 17 80 17 112 2" stroke="#f4f7f5" stroke-width="4" opacity=".75"/>
+    <ellipse cx="200" cy="78" rx="35" ry="11" fill="#c67a5a"/>
+    <path d="M172 154c-19 32-23 72-9 105" stroke="#6d9985" stroke-width="5"/>
+    <path d="M236 166c12 24 16 51 11 78" stroke="#102a22" stroke-width="4" opacity=".3"/>
+  </g>
+  <g fill="#dce9e2" opacity=".5">
+    <circle cx="186" cy="212" r="2.6"/>
+    <circle cx="218" cy="229" r="2"/>
+    <circle cx="196" cy="302" r="2.4"/>
+    <circle cx="224" cy="286" r="1.9"/>
+    <circle cx="160" cy="300" r="2"/>
+  </g>
+</svg>

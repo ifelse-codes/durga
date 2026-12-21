@@ -1,0 +1,172 @@
+modules:
+  jira:globalPage:
+    - key: durga-dashboard
+      title: Durga
+      icon: resource:icons;durga.svg
+      resource: dashboard
+      resolver:
+        function: durga-resolver
+      layout: native
+  jira:issuePanel:
+    - key: durga-ticket-panel
+      title: Durga
+      icon: resource:icons;durga.svg
+      resource: panel
+      resolver:
+        function: durga-resolver
+      render: native
+  rovo:agentConnector:
+    - key: durga
+      name: Durga
+      description: Fixes a customer problem from complaint to reply. Eight departments do the work, the fix is proved before it ships, and you say yes twice.
+      icon: resource:icons;durga-agent.svg
+      productContexts:
+        - jira
+      conversationStarters:
+        - Fix the problem in this work item
+        - What is Durga working on now?
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: a2a
+            streaming: false
+            pushNotifications: true
+  rovo:mcp:
+    - key: durga-tools
+      name: Durga
+      tools:
+        - what-is-durga-working-on
+        - why-was-this-shipped
+        - what-did-we-learn
+        - what-did-it-cost
+  action:
+    - key: what-is-durga-working-on
+      name: What is Durga working on
+      function: rovo-working-on
+      actionVerb: GET
+      description: Read-only. Shows the Durga run in progress, or the latest run, with its stage, status and links. Cannot start, ship, stop or undo anything; a person does that on the card.
+      inputs: {}
+    - key: why-was-this-shipped
+      name: Why was this shipped
+      function: rovo-why
+      actionVerb: GET
+      description: Read-only. Explains why a Durga run shipped, with its proof and ship steps and links. Cannot start, ship, stop or undo anything; a person does that on the card.
+      inputs:
+        runId:
+          title: Run id
+          type: string
+          required: false
+          description: The id of the Durga run to explain. Leave empty for the newest run that shipped.
+    - key: what-did-we-learn
+      name: What did we learn
+      function: rovo-learned
+      actionVerb: GET
+      description: Read-only. Lists the lessons and decisions Durga has recorded, with links. Cannot start, ship, stop or undo anything; a person does that on the card.
+      inputs: {}
+    - key: what-did-it-cost
+      name: What did it cost
+      function: rovo-cost
+      actionVerb: GET
+      description: Read-only. Shows what Durga's runs cost in AI usage and build time, and today's limits. Cannot start, ship, stop or undo anything; a person does that on the card.
+      inputs: {}
+  endpoint:
+    - key: a2a
+      remote: front-door
+      route:
+        path: /forge/a2a
+      auth:
+        appSystemToken:
+          enabled: true
+        appUserToken:
+          enabled: true
+  webtrigger:
+    - key: writes
+      function: writes-fn
+      urlFormat: v2
+      response:
+        type: dynamic
+  trigger:
+    - key: connect-on-install
+      function: connect-fn
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  scheduledTrigger:
+    - key: stay-connected
+      function: connect-fn
+      interval: hour
+  function:
+    - key: connect-fn
+      handler: index.connect
+    - key: writes-fn
+      handler: index.writes
+    - key: durga-resolver
+      handler: resolver.handler
+    - key: rovo-working-on
+      handler: rovo.workingOn
+    - key: rovo-why
+      handler: rovo.whyShipped
+    - key: rovo-learned
+      handler: rovo.learned
+    - key: rovo-cost
+      handler: rovo.cost
+remotes:
+  - key: front-door
+    baseUrl: https://durga-front-door.ifelse-codes.workers.dev
+    operations:
+      - compute
+      - storage
+    # The front door asks Jira as this person what they may see and decide.
+    auth:
+      appUserToken:
+        enabled: true
+    # Runs keep the ticket text they work on, so this is true.
+    storage:
+      inScopeEUD: true
+resources:
+  - key: icons
+    path: static/icons
+  - key: dashboard
+    path: dashboard/build
+  - key: panel
+    path: src/panel.jsx
+app:
+  id: ari:cloud:ecosystem::app/cf97a443-09c8-4353-943f-879c535933fc
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: durga
+    description: Durga fixes customer complaints from ticket to verified fix.
+    keywords:
+      - runs
+      - proof
+      - costs
+permissions:
+  content:
+    # Atlaskit (Atlassian Design System) sets its styles inline. Styles only; scripts stay blocked.
+    styles:
+      - unsafe-inline
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - storage:app
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+    - read:app-user-token
+    - read:app-system-token
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:issue:jira
+    - read:graph:goal:atlassian
+    - read:graph:project:atlassian

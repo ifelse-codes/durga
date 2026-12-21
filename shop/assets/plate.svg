@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Round plate with a pale glaze and clay coloured rim">
+  <g transform="rotate(-5 200 205)" fill="none" stroke="#173a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="200" cy="208" rx="146" ry="94" fill="#f4f7f5"/>
+    <ellipse cx="200" cy="208" rx="112" ry="66" fill="#dce9e2" stroke="#2a6451" stroke-width="5"/>
+    <path d="M72 190c21 45 76 72 128 72s107-27 128-72" stroke="#c67a5a" stroke-width="7"/>
+    <path d="M104 158c28-28 70-40 110-40" stroke="#6d9985" stroke-width="5"/>
+    <path d="M136 210c28 15 84 15 128 0" stroke="#f4f7f5" stroke-width="5"/>
+    <path d="M263 162c10 8 18 18 23 29" stroke="#a85c41" stroke-width="4"/>
+  </g>
+  <g fill="#2a6451" opacity=".55">
+    <circle cx="200" cy="224" r="3"/>
+    <circle cx="228" cy="216" r="2.1"/>
+    <circle cx="176" cy="216" r="2.1"/>
+  </g>
+</svg>

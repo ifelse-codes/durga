@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Clay candle holder with a green dish and a lit candle">
+  <g fill="none" stroke="#173a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 38c20 19 20 39 0 54-20-15-20-35 0-54Z" fill="#c67a5a"/>
+    <path d="M200 56c8 9 8 18 0 25-8-7-8-16 0-25Z" fill="#f4d7b8" stroke="none"/>
+    <rect x="168" y="92" width="64" height="146" rx="10" fill="#f4f7f5"/>
+    <path d="M168 112c12 9 20 0 31 10s20-1 33 4" stroke="#c67a5a" stroke-width="5"/>
+    <path d="M168 214c19 7 45 7 64 0" stroke="#2a6451" stroke-width="5"/>
+    <path d="M200 92V80" stroke-width="5"/>
+    <path d="M184 246h32l-6 46c-2 12 10 17 24 21-22 12-58 12-80 0 14-4 26-9 24-21Z" fill="#c67a5a"/>
+    <ellipse cx="200" cy="318" rx="98" ry="24" fill="#2a6451"/>
+    <ellipse cx="200" cy="314" rx="78" ry="15" fill="#6d9985" stroke="none"/>
+    <ellipse cx="200" cy="246" rx="52" ry="16" fill="#c67a5a"/>
+  </g>
+  <g fill="#173a2f" opacity=".35">
+    <circle cx="142" cy="318" r="2.4"/>
+    <circle cx="260" cy="320" r="2.2"/>
+    <circle cx="203" cy="328" r="2"/>
+  </g>
+</svg>

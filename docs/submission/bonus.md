@@ -1,0 +1,13 @@
+# Bonus write-ups
+
+## Best Agents
+
+Durga runs eight AI departments: Support, Product, Design, Quality, Engineering, Security, Release and Operations. Each has a maker and a checker from a different model family. A person approves twice: the problem, then the ship card for one exact commit. Quality writes a browser test before the fix, and the old version must fail the same test. Proof runs in a separate, clean GitHub job after the builder is gone, and the proof is filmed. Model answers that break rules are refused by code: run 8 refused a test using an unknown hook, and run 9 refused a count without a number. A stuck run is shown honestly and can be resumed; runs 5 and 9 blocked with a reason, then Resume finished them. Stop works without AI. A bad release is undone without a person: in run 9, "Bad release" put a86e8d4 live, Operations marked it Sent back, and the approved 68020bc went live again. Runs 5, 7, 9, 10, 11 and 12 are Done, from complaints to public replies; 6 of 12 runs finished so far. In run 10, "Break it" put the customer's bug back and Quality refused it before a new try shipped.
+
+## Best Atlassian MCP
+
+A Forge app lives inside Jira. Its dashboard is a Jira global page built in the Atlassian Design System, with light and dark themes; dark mode was checked in fake mode. A work item panel shows the run inside the Jira ticket: for CLSD-21 it showed Run #5, Done, Proof Passed (2 checks), a pull request link and Open Durga. Durga keeps a Confluence handbook that Rovo can use: Setup showed "The handbook page is up to date" (checked 18:27), and Rovo in Jira answered "what is Durga working on" from the handbook and Bitbucket (21 Dec 19:00). The Durga agent works inside Jira: on request CLSD-6, Agent sessions > Start work listed Durga as Recommended, showed "Durga has CLSD-6 and is getting started", and the Worker started run 11 (21 Dec 19:29). Run 12 went the same way on CLSD-7 and its Jira session ended "Finished" after the fix shipped and the customer got a reply. In Rovo chat, @Durga answers from the Worker. Durga's four read-only tools (`rovo:mcp` durga-tools) power a Rovo Studio agent, "Ask Durga": asked what runs cost, it answered from Durga's ledger ("$0.33 across 12 runs", "11 of 12 runs") with a link; asked why the last change shipped, it explained run 12 with its proof, security scan and the person's approval; asked what Durga is working on and has learned, it named the waiting run and listed the recorded lessons.
+
+## Best Teamwork Graph
+
+Teamwork Graph is proven live. The Floor Memory desk and the Work page show the owner and teams of a run, read as the person (21 Dec). They show the owner, Alana Grant, and five teams. The Goal shows "Not linked", because no goal is linked on the site.

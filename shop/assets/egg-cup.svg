@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Small green egg cup holding a pale speckled egg">
+  <g fill="none" stroke="#173a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="200" cy="132" rx="54" ry="68" fill="#f4f7f5"/>
+    <path d="M172 84c15-16 39-19 57-7" stroke="#bcd3c8" stroke-width="5"/>
+    <path d="M140 184c8 42 27 60 60 60s52-18 60-60Z" fill="#2a6451"/>
+    <path d="M186 242l-10 58c-8 10-24 14-44 16 36 12 100 12 136 0-20-2-36-6-44-16l-10-58Z" fill="#c67a5a"/>
+    <path d="M141 185c30 14 88 14 118 0" stroke-opacity=".4"/>
+    <path d="M176 196c15 6 34 7 50 3" stroke="#6d9985" stroke-width="4"/>
+    <path d="M172 304c19 5 38 5 56 0" stroke="#f4f7f5" stroke-width="4"/>
+  </g>
+  <g fill="#a85c41" opacity=".55">
+    <circle cx="181" cy="110" r="2.8"/>
+    <circle cx="215" cy="128" r="2.2"/>
+    <circle cx="195" cy="152" r="2.4"/>
+    <circle cx="228" cy="98" r="2"/>
+    <circle cx="167" cy="142" r="2"/>
+  </g>
+</svg>

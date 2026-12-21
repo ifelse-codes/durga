@@ -1,0 +1,80 @@
+{
+  "about": "Which data-testid hook is on which page, for people and agents who write tests. A test in shop/test keeps it true.",
+  "everyPage": [
+    "basket-link",
+    "basket-count",
+    "search-input",
+    "search-submit",
+    "shop-version"
+  ],
+  "pages": {
+    "/index.html": {
+      "hooks": [
+        "product-count",
+        "product-card"
+      ],
+      "note": "All products. Cards only link to the product page: there is no add button here."
+    },
+    "/product.html": {
+      "hooks": [
+        "stock-note",
+        "add-to-basket"
+      ],
+      "note": "One product. Open it with its id, for example /product.html?id=mug"
+    },
+    "/basket.html": {
+      "hooks": [
+        "basket-line",
+        "line-decrease",
+        "line-quantity",
+        "line-increase",
+        "line-remove",
+        "basket-subtotal",
+        "basket-discount",
+        "basket-delivery",
+        "basket-total",
+        "discount-input",
+        "discount-apply",
+        "discount-message",
+        "checkout-link"
+      ],
+      "note": "Empty until something is added from a product page. Lines, totals and the discount box show only when the basket has something in it."
+    },
+    "/checkout.html": {
+      "hooks": [
+        "postcode-input",
+        "postcode-message",
+        "place-order",
+        "order-confirmation"
+      ],
+      "note": "Needs something in the basket."
+    },
+    "/help.html": {
+      "hooks": [
+        "help-entry"
+      ],
+      "note": "Questions and answers from help.json."
+    }
+  },
+  "goesTo": {
+    "basket-link": "/basket.html",
+    "checkout-link": "/checkout.html",
+    "product-card": "/product.html",
+    "search-submit": "/index.html"
+  },
+  "carriesProductId": [
+    "product-card",
+    "basket-line"
+  ],
+  "onePerProduct": [
+    "product-card",
+    "basket-line",
+    "line-decrease",
+    "line-quantity",
+    "line-increase",
+    "line-remove"
+  ],
+  "many": [
+    "help-entry"
+  ]
+}

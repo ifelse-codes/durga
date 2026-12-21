@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help | Fernhill Pottery</title>
+  <meta name="description" content="Answers to common questions about Fernhill Pottery orders, delivery and care.">
+  <link rel="icon" href="./assets/mug.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/shop.css">
+  <script type="module" src="./js/pages/help.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-name">Fernhill Pottery</span>
+        <span class="brand-sub">Somerset studio</span>
+      </a>
+      <form class="search" role="search" action="./index.html" method="get">
+        <label class="search-label" for="search-input">Search the shop</label>
+        <div class="search-row">
+          <input id="search-input" data-testid="search-input" name="q" type="search" placeholder="Mug, bowl, vase…" autocomplete="off">
+          <button type="submit" data-testid="search-submit">Search</button>
+        </div>
+      </form>
+      <a data-testid="basket-link" class="basket-link" href="./basket.html">
+        <span>Basket</span>
+        <span class="basket-count" data-testid="basket-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell narrow">
+    <div class="page-heading">
+      <p class="eyebrow">Customer care</p>
+      <h1>Help</h1>
+      <p class="lede">Answers to common questions about ordering from our studio.</p>
+    </div>
+    <div id="help-list" class="help-list" aria-live="polite"></div>
+    <p id="help-error" class="empty-state card" hidden>We could not load the help questions. Please try again in a moment.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Fernhill Pottery</p>
+        <p class="footer-text">Quiet stoneware made in small batches in Somerset.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./index.html">Shop</a>
+        <a href="./help.html">Help</a>
+        <a href="./basket.html">Basket</a>
+      </nav>
+      <p class="footer-version">Version <span data-testid="shop-version">…</span></p>
+    </div>
+  </footer>
+</body>
+</html>

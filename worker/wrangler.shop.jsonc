@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "durga-shop",
+  "main": "src/shop-host.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "SHOPS", "class_name": "LiveShop" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveShop"] }]
+}

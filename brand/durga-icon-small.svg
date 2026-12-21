@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Durga">
+  <circle cx="256" cy="256" r="236" fill="#C9372C" />
+  <g fill="#FFFFFF" transform="translate(256 256) scale(1.18) translate(-256 -250)">
+    <path d="M 256 54 C 265 80, 276 96, 294 106 C 280 110, 267 115, 256 124 C 245 115, 232 110, 218 106 C 236 96, 247 80, 256 54 Z" />
+    <path d="M 256 132 C 276 132, 288 148, 286 170 C 284 191, 271 208, 256 214 C 241 208, 228 191, 226 170 C 224 148, 236 132, 256 132 Z" />
+    <path d="M 256 226 L 272 232 L 304 230 L 292 252 L 274 252 L 256 258 L 238 252 L 220 252 L 208 230 L 240 232 Z" />
+    <path d="M 237 254 L 275 254 L 271 392 L 256 448 L 241 392 Z" />
+  </g>
+  <g fill="#C9372C" transform="translate(256 256) scale(1.18) translate(-256 -250)">
+    <circle cx="256" cy="164" r="13" />
+    
+  </g>
+</svg>

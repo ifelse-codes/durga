@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Fernhill Pottery</title>
+  <meta name="description" content="A demonstration checkout for Fernhill Pottery.">
+  <link rel="icon" href="./assets/mug.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/shop.css">
+  <script type="module" src="./js/pages/checkout.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-name">Fernhill Pottery</span>
+        <span class="brand-sub">Somerset studio</span>
+      </a>
+      <form class="search" role="search" action="./index.html" method="get">
+        <label class="search-label" for="search-input">Search the shop</label>
+        <div class="search-row">
+          <input id="search-input" data-testid="search-input" name="q" type="search" placeholder="Mug, bowl, vase…" autocomplete="off">
+          <button type="submit" data-testid="search-submit">Search</button>
+        </div>
+      </form>
+      <a data-testid="basket-link" class="basket-link" href="./basket.html">
+        <span>Basket</span>
+        <span class="basket-count" data-testid="basket-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell narrow">
+    <div class="page-heading">
+      <p class="eyebrow">Almost there</p>
+      <h1>Checkout</h1>
+      <p class="demo-note">Demo shop. No real orders. Please don't enter real details.</p>
+    </div>
+
+    <div id="checkout-empty" class="empty-state card" hidden>
+      <p>Your basket is empty, so there is nothing to order yet.</p>
+      <a class="button" href="./index.html">Browse the shop</a>
+    </div>
+
+    <div class="checkout-layout">
+      <form id="checkout-form" class="checkout-form card" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+          <p class="field-message" id="name-error" role="status"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+          <p class="field-message" id="email-error" role="status"></p>
+        </div>
+        <div class="field">
+          <label for="address">Address</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" aria-describedby="address-error">
+          <p class="field-message" id="address-error" role="status"></p>
+        </div>
+        <div class="field">
+          <label for="postcode">Postcode</label>
+          <input id="postcode" name="postcode" type="text" data-testid="postcode-input" autocomplete="postal-code" aria-describedby="postcode-message">
+          <p class="field-message" id="postcode-message" data-testid="postcode-message" role="status" aria-live="polite"></p>
+        </div>
+        <button type="submit" class="button" data-testid="place-order">Place order</button>
+      </form>
+
+      <section class="confirmation card" data-testid="order-confirmation" hidden tabindex="-1" aria-live="polite">
+        <p class="eyebrow">Thank you</p>
+        <h2>Order confirmed</h2>
+        <p id="confirmation-lead"></p>
+        <p id="confirmation-address"></p>
+        <p id="confirmation-total"></p>
+        <p class="small-print">This is a demonstration shop. No payment was taken and nothing was sent.</p>
+        <a class="button secondary" href="./index.html">Back to the shop</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Fernhill Pottery</p>
+        <p class="footer-text">Quiet stoneware made in small batches in Somerset.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./index.html">Shop</a>
+        <a href="./help.html">Help</a>
+        <a href="./basket.html">Basket</a>
+      </nav>
+      <p class="footer-version">Version <span data-testid="shop-version">…</span></p>
+    </div>
+  </footer>
+</body>
+</html>

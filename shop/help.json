@@ -1,0 +1,27 @@
+[
+  {
+    "id": "delivery",
+    "question": "How long does delivery take?",
+    "answer": "We wrap and send orders within two working days. Delivery usually arrives in two to four working days. Delivery costs £3.95, and is free on orders of £40 or more."
+  },
+  {
+    "id": "returns",
+    "question": "Can I return a piece?",
+    "answer": "Yes. If a piece is not right for you, let us know within 14 days of receiving it and send it back in its original packaging. We will refund the price of the piece once it arrives back at the studio."
+  },
+  {
+    "id": "care",
+    "question": "How should I care for my pottery?",
+    "answer": "Our stoneware is made for everyday use. Wash it by hand with warm water and a soft cloth, and avoid sudden changes in temperature."
+  },
+  {
+    "id": "stock",
+    "question": "What if a piece is out of stock?",
+    "answer": "Each piece is made in small batches, so popular shapes can sell out. We usually restock the same glazes within three to four weeks. Check the shop again, or ask us about the next firing."
+  },
+  {
+    "id": "breakages",
+    "question": "What if a piece arrives broken?",
+    "answer": "Keep the packaging and let us know within 14 days of delivery. We will send a replacement, or refund the price of the piece if we cannot make another."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "durga-front-door",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.ts ../contracts/*.test.ts", "test:runtime": "node --test test/runtime.mjs", "test:shop": "node --test test/shop-host.mjs", "types": "tsc --noEmit", "dev": "wrangler dev" },
+  "dependencies": { "jose": "^6.3.1" },
+  "devDependencies": { "@cloudflare/workers-types": "^4", "typescript": "^5", "wrangler": "^4" }
+}

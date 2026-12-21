@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Clay planter holding a small leafy plant">
+  <g fill="none" stroke="#173a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 184c-4-38 0-74 8-108" stroke-width="7"/>
+    <path d="M198 148c-28-8-48-30-52-56 28 4 50 24 58 50Z" fill="#6d9985"/>
+    <path d="M204 126c26-12 42-36 44-64-28 8-46 32-50 58Z" fill="#2a6451"/>
+    <path d="M199 112c-20-16-28-42-24-68 22 12 34 36 32 64Z" fill="#2a6451"/>
+    <path d="M207 166c26-2 48-16 62-38-26-2-50 12-64 34Z" fill="#6d9985"/>
+    <ellipse cx="200" cy="342" rx="86" ry="14" fill="#dce9e2"/>
+    <path d="M136 204h128l-20 108c-3 18-22 28-44 28s-41-10-44-28Z" fill="#c67a5a"/>
+    <rect x="118" y="176" width="164" height="40" rx="16" fill="#2a6451"/>
+    <path d="M152 284c22 8 74 8 98-2" stroke="#f4f7f5" stroke-width="5"/>
+    <path d="M148 232c13 5 27 7 40 7" stroke="#f4f7f5" stroke-width="4"/>
+  </g>
+  <g fill="#7b3f2c" opacity=".42">
+    <circle cx="176" cy="300" r="2.7"/>
+    <circle cx="221" cy="292" r="2.2"/>
+    <circle cx="242" cy="256" r="2.4"/>
+    <circle cx="174" cy="250" r="2"/>
+  </g>
+</svg>

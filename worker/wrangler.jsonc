@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "durga-front-door",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "INSTALLATIONS", "class_name": "Installation" }, { "name": "DESK", "class_name": "JobDesk" },
+    { "name": "SHOPS", "class_name": "LiveShop", "script_name": "durga-shop" }] },
+  "services": [{ "binding": "SHOP_SITE", "service": "durga-shop" }],
+  "kv_namespaces": [{ "binding": "FILMS", "id": "fd7ff0faec054d159e6d6bd7bc3249c1" }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Installation", "JobDesk"] }],
+  "vars": { "PUBLIC_URL": "https://durga-front-door.ifelse-codes.workers.dev", "WORKSHOP_REPO": "ifelse-codes/durga-workshop", "WORKSHOP_REPO_ID": "1504520353", "APP_ID": "ari:cloud:ecosystem::app/cf97a443-09c8-4353-943f-879c535933fc",
+    "BITBUCKET_WORKSPACE": "idurga", "BITBUCKET_REPO": "durga-shop", "SHOP_URL": "https://durga-shop.ifelse-codes.workers.dev" }
+}

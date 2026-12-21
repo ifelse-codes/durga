@@ -1,0 +1,7 @@
+{
+  "name": "durga-shop-test",
+  "main": "shop-harness.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "SHOPS", "class_name": "LiveShop" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveShop"] }]
+}

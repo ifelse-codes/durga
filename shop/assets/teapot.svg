@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Round clay teapot with a green lid knob">
+  <g fill="none" stroke="#173a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M278 196c62-10 70 78 12 108" stroke-width="30"/>
+    <path d="M278 196c52-8 58 64 9 94" stroke="#c67a5a" stroke-width="15"/>
+    <path d="M126 238c-36-8-52-38-48-68 22 10 42 28 58 46Z" fill="#c67a5a"/>
+    <ellipse cx="200" cy="240" rx="88" ry="78" fill="#c67a5a"/>
+    <path d="M120 250c40 18 120 18 160 0v27c-40 18-120 18-160 0Z" fill="#2a6451" stroke="none"/>
+    <path d="M150 166c12-24 88-24 100 0Z" fill="#c67a5a"/>
+    <ellipse cx="200" cy="166" rx="57" ry="13" fill="#f4f7f5"/>
+    <circle cx="200" cy="138" r="16" fill="#2a6451"/>
+    <path d="M138 207c15-16 34-25 52-28" stroke="#f4f7f5" stroke-width="5"/>
+  </g>
+  <g fill="#f4f7f5" opacity=".55">
+    <circle cx="163" cy="260" r="3"/>
+    <circle cx="196" cy="273" r="2.4"/>
+    <circle cx="232" cy="258" r="2.8"/>
+    <circle cx="246" cy="286" r="2"/>
+    <circle cx="170" cy="292" r="2"/>
+  </g>
+</svg>
