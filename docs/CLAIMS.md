@@ -59,7 +59,8 @@ site `one-atlas-o7r8m.atlassian.net`, Bitbucket `idurga/durga-shop` and GitHub `
 - Loom: films are not in Loom. Say "filmed proof", never "Loom proof".
 - JSM incident for a bad release, the Bitbucket merge check and a Pipelines check: not built.
 - "First", "only", 100 or 1,000 tasks, or any rival comparison.
-- That every run succeeds: runs 1 to 4, 6 and 8 blocked or stopped. Say how many finished (6 of 12 so far) if asked.
+- That the basket bug (lost on tab close) is fixed. Run 13 stopped on it: Praman's browser steps cannot close and reopen a tab, so no test can fail on today's shop, and Quality's checker refused the test (21 Dec 21:17). It was stopped; nothing shipped.
+- That every run succeeds: runs 1 to 4, 6 and 8 blocked or stopped. Say how many finished (6 of 13 so far) if asked.
 - Speed numbers beyond what logs show (proof 20 to 30 s; a full run about 10 to 15 minutes plus waiting for swipes).
 
 ## Test counts (21 Dec, 19:00 IST)

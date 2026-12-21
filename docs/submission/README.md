@@ -68,11 +68,12 @@ On install, the Forge app connects itself to the front door, and the site gets i
 
 ## What it can't do yet
 
-- Not every run succeeds: 6 of 12 runs finished so far; the others blocked or stopped. Runs 5 and 9 blocked with a reason, and Resume carried on to finish.
+- Not every run succeeds: 6 of 13 runs finished so far; the others blocked or stopped. Runs 5 and 9 blocked with a reason, and Resume carried on to finish.
 - Films open in a new browser tab (after Jira's external-link warning); they do not play inside Jira.
 - Signed, expiring, single-use callbacks and tokens kept out of GitHub logs are design points with tests, not an observable demo.
 - Installations not mixing, and a person seeing runs on tickets they can see, are covered by tests. This needs a second user to show live.
 - Durga's Rovo tools reach Rovo chat through a Rovo Studio agent ("Ask Durga"), not plain Rovo chat. All four were used live on 21 Dec.
+- The basket lost on tab close is not fixed: Praman's browser steps cannot close and reopen a tab, so Durga cannot prove it fails today, and it refuses to ship without that proof (run 13).
 - Jira waits at most 1 hour for an agent session. If a person takes longer to swipe, the Jira session shows a timeout, though the run still ships from the dashboard.
 - Dark mode was checked in fake mode, not live.
 - Not built: a JSM incident for a bad release, a Bitbucket merge check and a Pipelines check.

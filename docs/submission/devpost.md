@@ -10,7 +10,7 @@ Small teams get the same complaints all day: a discount code that refuses lower 
 
 Durga reads open requests in Jira Service Management and groups them by cause. A person picks the problem. Product writes testable requirements, Design names the files that may change, Quality writes a browser test before any fix exists, and Engineering makes the change. A clean GitHub job then runs Praman on the old and new versions and films both. Security and Release review it. A person approves the ship card for one exact commit. Durga merges in Bitbucket, ships, replies to each customer, and undoes a bad release without a person.
 
-Of 12 live runs so far, 6 went all the way to a customer reply (runs 5, 7, 9, 10, 11 and 12). Each blocked run showed a plain reason and led to a fix, such as the unknown hook in run 8 and the count without a number in run 9.
+Of 13 live runs so far, 6 went all the way to a customer reply (runs 5, 7, 9, 10, 11 and 12). When Durga cannot prove a fix, it stops: in run 13 the checker refused a test for "basket lost when the tab closes" because the test never really closed the tab and so could not fail on today's shop. Each blocked run showed a plain reason and led to a fix, such as the unknown hook in run 8 and the count without a number in run 9.
 
 The dashboard is a Jira page in the Atlassian Design System. Rovo in Jira answered "what is Durga working on" from the Confluence handbook on 21 Dec. On a service desk request, Start work > Durga starts a run straight from Jira's Agent sessions. A Rovo Studio agent, "Ask Durga", answers "what did it cost" and "why was this shipped" from Durga's own records through its read-only tools. Teamwork Graph supplies the run owner and teams.
 
