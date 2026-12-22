@@ -4,6 +4,8 @@ A customer complains. Eight AI departments fix it, film the proof, ship it and r
 
 Durga is a Codegeist 2026 entry in Software Teams. It runs inside Jira and Jira Service Management.
 
+**Videos:** [pitch, 4:17](https://youtu.be/LAMZCnUNJrY) · [full walkthrough of one real run, 11:47](https://youtu.be/YsvadL3a0YI)
+
 ## What it does
 
 - Durga reads open customer requests and groups them into problems. A person picks which problem to fix.
