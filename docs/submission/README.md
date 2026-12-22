@@ -16,13 +16,13 @@ Durga is a Codegeist 2026 entry in Software Teams. It runs inside Jira and Jira 
 
 ## Try it as a judge
 
-1. Open the Durga app from Jira's **Apps** menu, then open **Setup**. The Connections table shows each service.
-2. If the queue is empty, press **Add sample complaints**.
-3. Press **Start a run**. Problems appear in about 1 minute.
-4. Open **Decisions** and pick a problem. Watch the **Floor**: the ship card arrives in about 10 minutes.
-5. In **Decisions**, press **Ship**. The change goes live and customer replies appear within about 2 minutes.
-6. On the **Floor**, press **Bad release**. Operations undoes the release in a few minutes.
-7. If runs are used up or a run blocks: use **Setup** step 4, **Watch the recorded run**, or press **Resume** on a blocked run.
+1. Your site needs a Jira Service Management space. If it has none, create one first: **Create › Space**, pick a **Service management** template, any name.
+2. Open the Durga app from Jira's **Apps** menu, then open **Setup**. The Connections table shows each service.
+3. Press **Add sample complaints**. Ten requests from made-up customers appear in the service space.
+4. Press **Start a run**. Open **Decisions** and pick a problem. Watch the **Floor** until the ship card arrives.
+5. On the ship card, open **Watch the proof**, then press **Ship**. The change goes live and Durga replies on each request.
+6. On the **Floor**, press **Bad release**. Operations puts the approved version back without a person.
+7. If a run blocks, read why on the Floor and press **Resume**, or watch the [walkthrough of one real run](https://youtu.be/YsvadL3a0YI). **Setup › Watch the recorded run** fills in after the first run on your site finishes.
 
 ## The departments
 

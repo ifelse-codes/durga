@@ -37,10 +37,10 @@ function site(over = {}) {
 
 const postCalls = (s) => s.calls.filter((c) => c.method === 'POST' && c.path === '/rest/servicedeskapi/request');
 
-test('the sample requests are well formed, two per fault, from twelve different customers', () => {
-  assert.equal(COMPLAINTS.length, 12);
-  assert.equal(new Set(COMPLAINTS.map((c) => c.id)).size, 12);
-  assert.equal(new Set(COMPLAINTS.map((c) => c.from)).size, 12);
+test('the sample requests are well formed, two per fault (none for the tab-close basket, which cannot be proven), from ten different customers', () => {
+  assert.equal(COMPLAINTS.length, 10);
+  assert.equal(new Set(COMPLAINTS.map((c) => c.id)).size, 10);
+  assert.equal(new Set(COMPLAINTS.map((c) => c.from)).size, 10);
   for (const c of COMPLAINTS) {
     assert.deepEqual(Object.keys(c).sort(), ['description', 'fault', 'from', 'id', 'summary']);
     assert.match(c.id, /^s\d{2}$/);
@@ -53,7 +53,8 @@ test('the sample requests are well formed, two per fault, from twelve different 
     assert.ok(!/\bfault\b/i.test(text), `${c.id} mentions fault`);
     assert.ok(!/\.(js|mjs|html|css|json)\b/.test(text), `${c.id} names a file`);
   }
-  for (let fault = 1; fault <= 6; fault += 1) {
+  assert.equal(COMPLAINTS.filter((c) => c.fault === 3).length, 0, 'no tab-close basket requests');
+  for (const fault of [1, 2, 4, 5, 6]) {
     const pair = COMPLAINTS.filter((c) => c.fault === fault);
     assert.equal(pair.length, 2, `fault ${fault} has two requests`);
     assert.notEqual(pair[0].from, pair[1].from);
@@ -72,7 +73,7 @@ test('every product name, code and price quoted in COMPLAINTS comes from shop/',
   const quoted = COMPLAINTS.map((c) => `${c.summary}\n${c.description}`).join('\n');
 
   const quotedNames = names.filter((name) => quoted.includes(name));
-  assert.ok(quotedNames.length >= 6, 'complaints quote real product names');
+  assert.ok(quotedNames.length >= 5, 'complaints quote real product names');
   for (const name of quotedNames) assert.ok(shopText.includes(name), `${name} is in shop/`);
 
   const money = (p) => `£${Math.floor(p / 100)}.${String(p % 100).padStart(2, '0')}`;
@@ -95,12 +96,12 @@ test('every product name, code and price quoted in COMPLAINTS comes from shop/',
 test('the first press raises all twelve requests in order and remembers each key', async () => {
   const s = site();
   const out = await addSampleData({ call: s.call, kvs: s.kvs });
-  assert.equal(out.complaints, 12);
-  assert.equal(out.keys.length, 12);
-  assert.equal(new Set(out.keys).size, 12);
-  assert.equal(s.posts(), 12);
+  assert.equal(out.complaints, 10);
+  assert.equal(out.keys.length, 10);
+  assert.equal(new Set(out.keys).size, 10);
+  assert.equal(s.posts(), 10);
   const saved = await s.kvs.get('sample');
-  assert.equal(Object.keys(saved).length, 12);
+  assert.equal(Object.keys(saved).length, 10);
   const posts = postCalls(s);
   posts.forEach((p, i) => {
     const c = COMPLAINTS[i];
@@ -131,26 +132,26 @@ test('a second press creates nothing and returns the same requests', async () =>
   const second = await addSampleData({ call: s.call, kvs: s.kvs });
   assert.equal(s.posts(), before);
   assert.deepEqual(second, first);
-  assert.equal(second.complaints, 12);
-  assert.equal(Object.keys(await s.kvs.get('sample')).length, 12);
+  assert.equal(second.complaints, 10);
+  assert.equal(Object.keys(await s.kvs.get('sample')).length, 10);
 });
 
-test('a crash after three keeps them and the next press raises the other nine only', async () => {
+test('a crash after three keeps them and the next press raises the other seven only', async () => {
   const s = site({ failAt: 4 });
   await assert.rejects(addSampleData({ call: s.call, kvs: s.kvs }), /connection lost/);
   assert.equal(s.posts(), 4);
   const mid = await s.kvs.get('sample');
   assert.deepEqual(Object.keys(mid), ['s01', 's02', 's03']);
   const out = await addSampleData({ call: s.call, kvs: s.kvs });
-  assert.equal(out.complaints, 12);
-  assert.equal(out.keys.length, 12);
-  assert.equal(new Set(out.keys).size, 12);
-  assert.equal(s.posts(), 13);
+  assert.equal(out.complaints, 10);
+  assert.equal(out.keys.length, 10);
+  assert.equal(new Set(out.keys).size, 10);
+  assert.equal(s.posts(), 11);
   assert.deepEqual(out.keys.slice(0, 3), Object.values(mid));
-  assert.equal(s.made.length, 12);
+  assert.equal(s.made.length, 10);
   assert.deepEqual(s.made.map((b) => b.requestFieldValues.summary), COMPLAINTS.map((c) => c.summary));
   const saved = await s.kvs.get('sample');
-  assert.equal(Object.keys(saved).length, 12);
+  assert.equal(Object.keys(saved).length, 10);
   for (const c of COMPLAINTS) assert.ok(saved[c.id]);
 });
 
@@ -165,7 +166,7 @@ test('a stored desk is used and only the first usable request type is taken', as
   });
   await s.kvs.set('desk', 7);
   const out = await addSampleData({ call: s.call, kvs: s.kvs });
-  assert.equal(out.complaints, 12);
+  assert.equal(out.complaints, 10);
   assert.ok(!s.calls.some((c) => c.path === '/rest/servicedeskapi/servicedesk'));
   assert.ok(s.calls.some((c) => c.path === '/rest/servicedeskapi/servicedesk/7/requesttype'));
   assert.ok(postCalls(s).every((p) => p.body.serviceDeskId === 7 && p.body.requestTypeId === 12));
@@ -174,7 +175,7 @@ test('a stored desk is used and only the first usable request type is taken', as
 test('no service desk fails with the plain message and raises nothing', async () => {
   const s = site({ desks: [] });
   await assert.rejects(addSampleData({ call: s.call, kvs: s.kvs }), {
-    message: 'This site has no service desk. Create a service project first.',
+    message: 'This site has no service space yet. In Jira, create a space with a Service management template (any name), then press Add sample complaints again.',
   });
   assert.equal(s.posts(), 0);
 });
@@ -213,8 +214,8 @@ test('limit raises at most that many and a later press continues', async () => {
   assert.equal(first.keys.length, 3);
   assert.equal(s.posts(), 3);
   const rest = await addSampleData({ call: s.call, kvs: s.kvs });
-  assert.equal(rest.complaints, 12);
-  assert.equal(rest.keys.length, 12);
-  assert.equal(s.posts(), 12);
+  assert.equal(rest.complaints, 10);
+  assert.equal(rest.keys.length, 10);
+  assert.equal(s.posts(), 10);
   assert.deepEqual(rest.keys.slice(0, 3), first.keys);
 });

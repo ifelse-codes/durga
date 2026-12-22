@@ -30,20 +30,6 @@ const COMPLAINTS = [
     fault: 2,
   },
   {
-    id: 's05',
-    from: 'Priya S',
-    summary: 'Basket empties when I close the tab',
-    description: 'I put the Meadow Vase in my basket on my phone, closed the tab to answer a mesage, and when I opened the shop again the basket was empty. The same thing happened with a Sunday Plate the day before. I did not clear it myself.',
-    fault: 3,
-  },
-  {
-    id: 's06',
-    from: 'Marcus D',
-    summary: 'Basket gone after closing the browser',
-    description: 'Filled my baskett with the Orchard Jug and two Speckled Egg Cups on Thursday evening, then closed the browser. Opened the shop again on Friday morning and the basket was empty. I had not placed an order or removed anything. I would have expected it to still be there the next morning.',
-    fault: 3,
-  },
-  {
     id: 's07',
     from: 'Ellie W',
     summary: 'Search for mug finds nothing',
@@ -105,7 +91,7 @@ async function findDesk(call, kvs) {
   const chosen = await kvs.get('desk');
   if (chosen !== undefined && chosen !== null && chosen !== '') return id(chosen, 'The service desk ID');
   const desks = list(await call('/rest/servicedeskapi/servicedesk', 'GET'));
-  if (!desks.length) throw new Error('This site has no service desk. Create a service project first.');
+  if (!desks.length) throw new Error('This site has no service space yet. In Jira, create a space with a Service management template (any name), then press Add sample complaints again.');
   return id(desks[0].id, 'The service desk ID');
 }
 
@@ -121,7 +107,7 @@ async function findType(call, desk) {
 }
 
 /** Raises the sample requests that are not recorded yet, one at a time, remembering each key as it goes. */
-async function addSampleData({ call, kvs, limit = 12 }) {
+async function addSampleData({ call, kvs, limit = 10 }) {
   const desk = await findDesk(call, kvs);
   const type = await findType(call, desk);
   const saved = await kvs.get('sample');

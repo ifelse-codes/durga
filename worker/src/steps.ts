@@ -45,7 +45,7 @@ const HOURS = 3_600_000;
 const iso = (ms: number) => new Date(ms).toISOString();
 const asked = <K extends keyof Notes>(kit: Kit, key: K): Notes[K] => { const v = kit.note(key); if (v === undefined) throw new Stuck(`The ${key} of this run is missing.`); return v; };
 export const askCard = (run: Run, kit: Kit, reason: string): DecisionCard => ({ id: kit.id(), runId: run.id, kind: 'ask',
-  question: `Two tries did not work. Should Durga try once more?`, choices: [{ id: 'retry', label: 'Try once more', detail: 'Engineering starts again with this reason.' }, { id: 'stop', label: 'Stop here', detail: 'Nothing ships. Everything is kept.' }],
+  question: `${run.attempt} tries did not work. Should Durga try once more?`, choices: [{ id: 'retry', label: 'Try once more', detail: 'Engineering starts again with this reason.' }, { id: 'stop', label: 'Stop here', detail: 'Nothing ships. Everything is kept.' }],
   proofLine: reason, ifNoAnswer: 'Nothing ships.', commit: run.commit, videoUrl: null, createdAt: iso(kit.now()), expiresAt: iso(kit.now() + 24 * HOURS), answer: null });
 const refuse = (run: Run, kit: Kit, reason: string): Event => { kit.setNote('lastReason', reason); return { type: 'refused', attempt: run.attempt, reason, card: askCard(run, kit, reason) }; };
 

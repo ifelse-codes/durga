@@ -184,7 +184,7 @@ const Panel = () => {
   if (!run) {
     return (
       <Stack space="space.150">
-        <Text>Durga has not worked on this ticket yet; to start, pick Durga under Agents on this ticket.</Text>
+        <Text>Durga has not worked on this ticket yet. To start, open the Durga app and press Start a run on Setup, or choose Start work and pick Durga under Agent sessions if this ticket shows them.</Text>
         <Inline space="space.100">
           <OpenDurgaButton />
         </Inline>

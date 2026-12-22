@@ -18,7 +18,7 @@ export const isJiraApi = (u: unknown): u is string => typeof u === 'string' &&
 export async function openRequests(base: string | null, userToken: string | null, siteUrl: string | null, http: typeof fetch = (...a) => fetch(...a)): Promise<Complaint[] | { refused: string }> {
   if (!isJiraApi(base) || !userToken) return { refused: 'Jira did not say whose access to use, so Durga did not read any requests.' };
   const r = await http(`${base}/rest/api/3/search/jql`, { method: 'POST', redirect: 'manual', headers: { authorization: `Bearer ${userToken}`, accept: 'application/json', 'content-type': 'application/json' },
-    body: JSON.stringify({ jql: '"Request Type" IS NOT EMPTY AND statusCategory != Done AND (labels IS EMPTY OR labels != durga) ORDER BY created DESC', fields: ['summary', 'description', 'reporter'], maxResults: 12 }) });
+    body: JSON.stringify({ jql: 'projectType = "service_desk" AND statusCategory != Done AND (labels IS EMPTY OR labels != durga) ORDER BY created DESC', fields: ['summary', 'description', 'reporter'], maxResults: 12 }) });
   if (!r.ok) { await r.body?.cancel(); console.warn('Reading open requests failed', r.status); return { refused: `Jira did not answer (${r.status}). Please try again.` }; }
   const issues: any[] = ((await r.json()) as any)?.issues ?? [];
   return issues.filter((i) => /^[A-Z][A-Z0-9_]{0,15}-\d{1,9}$/.test(i?.key)).map((i) => ({ issueKey: i.key, summary: String(i.fields?.summary ?? '').slice(0, 300), text: plain(i.fields?.description).trim().slice(0, 6000),
