@@ -52,7 +52,7 @@ Each department has a maker and a checker from a different model family. The Flo
 ## Install
 
 - **App ID**: `ari:cloud:ecosystem::app/cf97a443-09c8-4353-943f-879c535933fc`
-- **Install link**: `INSTALL_LINK_TO_ADD`
+- **Install link**: shared with the judges on the Devpost entry (Forge distribution link, sharing with anyone).
 - **App source**: https://github.com/ifelse-codes/durga
 - **Public workshop**: https://github.com/ifelse-codes/durga-workshop
 - **Demo shop**: https://bitbucket.org/idurga/durga-shop
