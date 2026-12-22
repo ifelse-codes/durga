@@ -16,6 +16,7 @@ import { call } from '../api.ts';
 import { useApp } from '../store.tsx';
 import { formatTime } from '../format.ts';
 import { navigate } from '../routes.ts';
+import { openLink } from '../links.ts';
 
 type ConnectionAppearance = 'success' | 'default' | 'removed';
 const STATE_APPEARANCE: Record<Connection['state'], ConnectionAppearance> = {
@@ -180,7 +181,12 @@ export function SetupView({ setup, busy, feedback, onAddSample, onStartRun, onDe
     cells: [
       { key: 'service', content: <Text weight="medium">{c.name}</Text> },
       { key: 'status', content: <Lozenge appearance={STATE_APPEARANCE[c.state]}>{STATE_WORD[c.state]}</Lozenge> },
-      { key: 'detail', content: c.detail },
+      { key: 'detail', content: c.url ? (
+        <Inline space="space.100" alignBlock="center" shouldWrap>
+          <span>{c.detail}</span>
+          <Button appearance="subtle" spacing="compact" onClick={() => openLink(c.url)}>Open the shop</Button>
+        </Inline>
+      ) : c.detail },
       { key: 'checked', content: c.checkedAt ? `checked ${formatTime(c.checkedAt)}` : '' },
     ],
   }));

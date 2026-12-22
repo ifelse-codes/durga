@@ -13,6 +13,8 @@ export interface RunSummary {
 export interface Connection {
   id: 'jira' | 'jsm' | 'confluence' | 'bitbucket' | 'loom' | 'ai' | 'shop' | 'frontdoor';
   name: string; state: 'ok' | 'problem' | 'unknown'; detail: string; checkedAt: string | null;
+  /** A page the person can open to check this service, when there is one. */
+  url?: string | null;
 }
 export interface Limits { runsToday: number; runsPerDay: number; aiUsdToday: number; aiUsdPerDay: number; cardsToday: number; cardsPerDay: number }
 

@@ -27,12 +27,12 @@ export class Installation extends Runner {
   /** Only what Durga itself has seen work. Anything not used yet says so. */
   async connections(): Promise<Connection[]> {
     const { limits, shop } = await this.overview(), at = this.setting('connectedAt'), ready = this.setting('slug') !== null, runs = await this.listRuns();
-    const c = (id: Connection['id'], name: string, state: Connection['state'], detail: string, checkedAt: string | null = null): Connection => ({ id, name, state, detail, checkedAt });
+    const c = (id: Connection['id'], name: string, state: Connection['state'], detail: string, checkedAt: string | null = null, url: string | null = null): Connection => ({ id, name, state, detail, checkedAt, ...(url ? { url } : {}) });
     return [
       c('frontdoor', 'Front door', 'ok', 'It answered this page.', new Date().toISOString()),
       c('jira', 'Jira', at ? 'ok' : 'problem', at ? 'The Durga app is connected.' : 'The Durga app has not connected yet. It tries again every hour.', at),
       c('bitbucket', 'Bitbucket', ready ? 'ok' : at ? 'problem' : 'unknown', ready ? "This site's own branch is ready." : 'The branch for this site is not ready yet.'),
-      c('shop', 'Demo shop', shop?.liveCommit ? 'ok' : 'problem', shop?.liveCommit ? `Version ${shop.liveCommit.slice(0, 7)} is live.` : 'The shop is not live yet.'),
+      c('shop', 'Demo shop', shop?.liveCommit ? 'ok' : 'problem', shop?.liveCommit ? `Version ${shop.liveCommit.slice(0, 7)} is live.` : 'The shop is not live yet.', null, shop?.liveCommit ? shop.url : null),
       c('ai', 'AI models', limits.aiUsdToday >= limits.aiUsdPerDay ? 'problem' : runs.length ? 'ok' : 'unknown', limits.aiUsdToday >= limits.aiUsdPerDay ? "Today's AI budget is used up." : `${Math.round((limits.aiUsdToday / limits.aiUsdPerDay) * 100)}% of today's AI budget is used.`),
       c('confluence', 'Confluence', this.setting('handbookAt') ? 'ok' : 'unknown', this.setting('handbookAt') ? 'The handbook page is up to date.' : 'The handbook is written after the first finished run.', this.setting('handbookAt')),
       c('loom', 'Loom', 'unknown', 'Not used yet.'),
