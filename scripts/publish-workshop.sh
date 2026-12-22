@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copies only the workshop files to the public repo. Refuses to push unless the secret scan is clean.
 set -euo pipefail
-root=$(cd "$(dirname "$0")/.." && pwd); dest="$root/../durga-wt/workshop-public"
+root=$(cd "$(dirname "$0")/.." && pwd); dest="$root/publish/workshop-public"
 [ -d "$dest/.git" ] || git init -q -b main "$dest"
 git -C "$dest" config user.name "$(git -C "$root" config --local user.name)"
 git -C "$dest" config user.email "$(git -C "$root" config --local user.email)"

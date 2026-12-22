@@ -2,7 +2,7 @@
 # Builds a clean public copy of the app (no history, no internal notes) and scans it. It never pushes.
 # The durga repo's own history must stay private: its early commits carry a private email.
 set -euo pipefail
-root=$(cd "$(dirname "$0")/.." && pwd); dest="$root/../durga-wt/app-public"
+root=$(cd "$(dirname "$0")/.." && pwd); dest="$root/publish/app-public"
 paths=(forge-app worker contracts shop workshop brand scripts/publish-app.sh scripts/publish-workshop.sh scripts/shots.mjs scripts/make-seed.mjs docs/submission docs/CLAIMS.md docs/screens)
 [ -d "$dest/.git" ] || git init -q -b main "$dest"
 git -C "$dest" config user.name "$(git -C "$root" config --local user.name)"

@@ -8,3 +8,5 @@ build/
 .praman/
 *.log
 .DS_Store
+media/
+publish/
